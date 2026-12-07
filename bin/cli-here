@@ -925,8 +925,12 @@ on run argv
 		-- starts anything: `cd` is a builtin and there is no shell left to chain
 		-- with. The working directory has to come from here instead.
 		if workDir is not "" then set initial working directory of cfg to workDir
-		set command of cfg to cmd
-		if hold then set wait after command of cfg to true
+		if hold then
+			set command of cfg to cmd
+			set wait after command of cfg to true
+		else
+			set command of cfg to "/Users/ronak/.local/share/opencode/desktop10/run-and-close.sh " & cmd
+		end if
 
 		set envItems to {}
 		if item 8 of argv is not "" then set end of envItems to (item 8 of argv)
